@@ -1,0 +1,10 @@
+isChannelsPref(bridgePrefKey) is maybe equivalent to doesBridgeExist() ?
+  note use of g_list_find_custom() in getBridgeName()
+
+getBridgeName() needs to be better commented
+  getBridgeName() iterates over all storage keys calling isChannelsPref()on each to find the channels list
+  then calls g_list_find_custom() with the ChannelUidBuffer to find channel
+  then parses bridge name with prefKey2Name()
+  yet it is not clear that it is guaranteed that the bridge with the returned name exists
+
+prefKey2Name() assumes buffer size - looks naughty
